@@ -44,7 +44,10 @@
     "pack:check": "node scripts/release-changelog.mjs check CHANGELOG.md && npm run privacy:check && node scripts/verify-public-package.cjs",
     "prepublishOnly": "npm run build && npm run pack:check",
     "privacy:check": "node scripts/verify-private-artifacts.cjs",
-    "test:privacy": "node --experimental-test-coverage --test-coverage-include=scripts/private-artifact-policy.cjs --test-coverage-lines=80 --test-coverage-functions=80 --test-coverage-branches=60 --test tests/private-artifact-policy.test.cjs tests/schema-release.test.cjs"
+    "test:privacy": "node --experimental-test-coverage --test-coverage-include=scripts/private-artifact-policy.cjs --test-coverage-lines=80 --test-coverage-functions=80 --test-coverage-branches=60 --test tests/private-artifact-policy.test.cjs tests/schema-release.test.cjs",
+    "test:release-policy": "node --test tests/tokenless-release-guards.tests.cjs tests/process-launcher.tests.cjs",
+    "posttest": "npm run test:release-policy",
+    "posttest:coverage": "npm run test:release-policy"
   },
   "keywords": [
     "webgpu",
