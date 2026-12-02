@@ -369,3 +369,7 @@ tests the policy and release contract. `npm run pack:check` checks the package
 against the reviewed inventory in `scripts/package-artifacts.json`; update that
 inventory deliberately when public package files change. Add real notes under
 `Unreleased`; only the release pipeline promotes them to a versioned section.
+
+## Tokenless publication
+
+Releases use this repository’s main `cd.yml` workflow and protected production environment with npm Trusted Publishing. The publishing job pins the reviewed npm client, rechecks current main immediately before publication, and isolates empty npm configuration. See the [release guard design](docs/design/tokenless-release-guards.md).
